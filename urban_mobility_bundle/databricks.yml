@@ -8,10 +8,10 @@ variables:
     description: "ID del cluster existente para ejecución de jobs"
   project_root:
     description: "Ruta en el workspace donde viven los notebooks"
-    default: /Workspace/Users/alexis182@hotmail.com/urban_mobility_project
+    default: /Workspace/Users/${workspace.current_user.userName}/urban_mobility_project
   notification_email:
     description: "Email para alertas de fallo"
-    default: alexisharo88@gmail.com
+    default: ${workspace.current_user.userName}
 
 targets:
 
@@ -19,8 +19,8 @@ targets:
   dev:
     mode: development
     workspace:
-      host: https://adb-335747394317880.0.azuredatabricks.net
-      root_path: /Workspace/Users/alexis182@hotmail.com/.bundle/${bundle.name}/${bundle.target}
+      # host: se toma de DATABRICKS_HOST o del perfil de la CLI (no se versiona)
+      root_path: /Workspace/Users/${workspace.current_user.userName}/.bundle/${bundle.name}/${bundle.target}
     variables:
       catalog: urban_mobility_dev
       cluster_id: 1117-181401-wlrft7z6
@@ -29,11 +29,10 @@ targets:
   prod:
     mode: production
     workspace:
-      # Mismo workspace hoy. Para migrar a workspace productivo separado,
-      # reemplazar este host por el de la nueva instancia sin tocar nada más:
-      # host: https://adb-PROD_WORKSPACE_ID.azuredatabricks.net
-      host: https://adb-335747394317880.0.azuredatabricks.net
-      root_path: /Workspace/Users/alexis182@hotmail.com/.bundle/${bundle.name}/${bundle.target}
+      # Mismo workspace hoy. Para migrar a un workspace productivo separado,
+      # apunta DATABRICKS_HOST (o el perfil de la CLI) a la nueva instancia:
+      # el host no se versiona.
+      root_path: /Workspace/Users/${workspace.current_user.userName}/.bundle/${bundle.name}/${bundle.target}
     variables:
       catalog: urban_mobility_catalog
       cluster_id: 1117-181401-wlrft7z6

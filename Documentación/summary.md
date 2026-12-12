@@ -11,7 +11,7 @@ Pipeline de Data Engineering end-to-end sobre **Databricks (Azure)** que simula 
 | Componente | Tecnología |
 |---|---|
 | Plataforma | Databricks on Azure |
-| Storage | ADLS Gen2 (`abfss://demo@portfolioagdl.dfs.core.windows.net`) |
+| Storage | ADLS Gen2 (`abfss://demo@<storage-account>.dfs.core.windows.net`) |
 | Formato de tablas | Delta Lake |
 | Catálogo | Unity Catalog — `urban_mobility_catalog` |
 | Lenguaje | Python + PySpark |
@@ -48,7 +48,7 @@ urban_mobility_catalog
 ## Estructura del Proyecto en Databricks
 
 ```
-/Workspace/Users/alexis182@hotmail.com/urban_mobility_project/
+/Workspace/Users/<usuario>/urban_mobility_project/
 ├── helpers/
 │   ├── metadata_framework     # Clases: MetaSchema, EntityConfig, SilverRulesConfig, DataProfiler
 │   ├── transformations        # 44 transformaciones OOP + TransformationEngine (Registry Pattern)
@@ -255,7 +255,7 @@ Cada ejecución del pipeline escribe métricas trazables por `pipeline_run_id = 
 
 ## Dashboard de Data Quality
 
-**URL:** `https://adb-335747394317880.0.azuredatabricks.net/sql/dashboardsv3/01f1483fea711aff928b4b2eb4c0182c`
+**URL:** `https://<workspace>.azuredatabricks.net/sql/dashboardsv3/<dashboard-id>`
 
 **Nombre:** Urban Mobility — Data Quality Health
 
@@ -364,7 +364,7 @@ Job: `UM — referential integrity DQ` (job_id: 96601396579523)
 
 ### 5. Alertas en Databricks Jobs
 
-`email_notifications.on_failure → alexisharo88@gmail.com` configurado en los 7 jobs:
+`email_notifications.on_failure → <correo-de-alertas>` configurado en los 7 jobs:
 trips, users, vehicles, maintenance_logs, ride_events (batch), ride_events (streaming), referential_integrity DQ.
 
 ### 6. Unity Catalog — Documentación y Tags
